@@ -1,0 +1,2 @@
+target_id,total_observations,valid_observations,invalid_observations,quality_zero_valid,valid_removed_by_quality,time_start_bkjd,time_end_bkjd,filtering_method
+11904151,4757,4269,488,3549,720,1274.159866174683,1371.3217153152873,Finite time/flux and SAP_QUALITY == 0

@@ -1,2 +1,2 @@
-target_id,total_observations,valid_observations,invalid_observations,quality_zero_valid,valid_removed_by_quality,time_start_bkjd,time_end_bkjd,filtering_method
-11904151,4757,4269,488,3549,720,1274.159866174683,1371.3217153152873,Finite time/flux and SAP_QUALITY == 0
+target_id,quarter,total_observations,valid_observations,invalid_observations,quality_zero_valid,valid_removed_by_quality,positive_outliers_removed,final_observations,retention_percent,time_start_bkjd,time_end_bkjd,normalisation_method,filtering_method,detrending_method,window_length,polyorder,std_before_detrending,std_after_detrending,variability_reduction_percent,validation_passed
+11904151,14,4757,4269,488,3549,720,0,3549,74.60584401933991,1274.159866174683,1371.3217153152873,Median normalisation,Finite time/flux and SAP_QUALITY == 0,Savitzky-Golay,301,2,0.00019077286376802956,8.497009458116066e-05,55.460072830651576,True

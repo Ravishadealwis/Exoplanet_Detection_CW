@@ -1,0 +1,18 @@
+Metric,Value
+Input FITS files,49.0
+Successfully processed FITS files,49.0
+Failed FITS files,0.0
+Successfully processed host stars,17.0
+Total raw observations in successful files,162638.0
+Invalid observations removed,8857.0
+Observations removed by quality filtering,23867.0
+Invalid observations after detrending,0.0
+Positive outliers removed,74.0
+Total retained observations,129840.0
+Overall retention percentage,79.83374119209533
+Mean retention per light curve,81.63596041893602
+Minimum retention percentage,36.90858980248048
+Maximum retention percentage,92.64705882352942
+Mean variability reduction percentage,26.414239870346936
+Total processing runtime (seconds),7.308890100000099
+Mean processing runtime per successful FITS file,0.14713280612245305

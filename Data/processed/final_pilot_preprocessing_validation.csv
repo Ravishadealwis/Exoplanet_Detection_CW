@@ -1,0 +1,11 @@
+validation_check,passed
+Pilot candidates available,True
+Unique candidate identifiers,True
+Unique host stars,True
+Both classification labels available,True
+All pilot FITS files processed,True
+All preprocessing validations passed,True
+All candidates evaluated in method comparison,True
+No masked detrending errors,True
+All masked depth estimates are finite,True
+Preprocessing configuration exported,True

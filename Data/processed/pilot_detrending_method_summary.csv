@@ -1,0 +1,7 @@
+Metric,Standard detrending,Transit-masked detrending
+Successfully evaluated candidates,17.0,17.0
+Candidates with reportable depth changes,15.0,15.0
+Median absolute depth change (%),5.396506817684581,6.5526741656625465
+Candidates within 20% depth change,13.0,13.0
+Candidates above 20% depth change,2.0,2.0
+Median background standard deviation (ppm),566.5253023648113,622.2325154824476

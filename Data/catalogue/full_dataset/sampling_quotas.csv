@@ -1,0 +1,7 @@
+period_group,confirmed_required,false_positive_required,total_required
+Below 1 day,20,20,40
+1–5 days,120,120,240
+5–10 days,120,120,240
+10–30 days,150,150,300
+30–100 days,70,70,140
+100–300 days,20,20,40

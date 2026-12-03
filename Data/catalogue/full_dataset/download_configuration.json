@@ -1,0 +1,15 @@
+{
+    "mission": "Kepler",
+    "author": "Kepler",
+    "cadence": "long",
+    "quality_filter": "SAP_QUALITY == 0",
+    "batch_size": 20,
+    "initial_quarters": 3,
+    "maximum_quarters": 18,
+    "minimum_valid_observations": 1000,
+    "minimum_transit_events": 3,
+    "minimum_in_transit_points": 20,
+    "minimum_points_per_event": 2,
+    "maximum_retries": 3,
+    "retry_delay_seconds": 5
+}

@@ -1,0 +1,15 @@
+validation_check,passed
+Correct primary dataset size,True
+500 confirmed planets,True
+500 false positives,True
+Unique primary candidate IDs,True
+Unique primary host stars,True
+Unique reserve candidate IDs,True
+Unique reserve host stars,True
+No primary-reserve host overlap,True
+No primary-pilot host overlap,True
+No reserve-pilot host overlap,True
+Correct orbital period quotas,True
+Valid orbital period range,True
+Valid binary classification labels,True
+No missing orbital parameters,True

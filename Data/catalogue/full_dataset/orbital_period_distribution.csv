@@ -1,0 +1,8 @@
+period_group,CONFIRMED,FALSE POSITIVE
+Below 1 day,61,847
+1–5 days,606,1520
+5–10 days,584,495
+10–30 days,871,670
+30–100 days,457,437
+100–300 days,135,388
+Above 300 days,19,470

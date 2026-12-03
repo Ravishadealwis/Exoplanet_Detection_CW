@@ -1,0 +1,12 @@
+Parameter,Value
+flux_column,PDCSAP_FLUX
+flux_error_column,PDCSAP_FLUX_ERR
+quality_column,SAP_QUALITY
+quality_value,0
+normalisation_method,Median
+detrending_method,Savitzky-Golay
+window_length,301
+polyorder,2
+break_tolerance,5
+positive_outlier_sigma,5
+minimum_observations,100

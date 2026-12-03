@@ -5,18 +5,44 @@ venv/
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
 # Environment variables
 .env
+.env.*
 
 # Large trained models
 *.keras
 *.h5
 *.pth
+*.pt
+*.ckpt
+
+# Full-scale raw Kepler dataset
+Data/raw/full_dataset/
+
+# Full-scale processed light curves
+Data/processed/full_dataset/*_standard.csv
+Data/processed/full_dataset/*_masked.csv
+
+# Dataset backups
+**/backups/
+
+# Quarantined and incomplete downloads
+**/quarantine/
+**/quarantined/
+*.part
+*.tmp
+*.download
+
+# Log files
+*.log
 
 # Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini

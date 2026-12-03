@@ -1,0 +1,2 @@
+original_candidate_id,original_target_id,replacement_candidate_id,replacement_target_id,label,period_group,reason,collection_validation_passed,preprocessing_validation_passed
+K07304.01,10275887,K06802.01,7009828,0,5–10 days,Insufficient valid observations,True,True

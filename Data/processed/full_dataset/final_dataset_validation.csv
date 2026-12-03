@@ -1,0 +1,14 @@
+Validation,Passed
+Exactly 1000 manifest records,True
+Exactly 1000 selected candidates,True
+Unique candidate IDs,True
+Unique host stars,True
+500 confirmed exoplanets,True
+500 false positives,True
+All period quotas satisfied,True
+Selection and manifest match,True
+Failed candidate excluded,True
+Replacement candidate included,True
+No unresolved preprocessing errors,True
+All 1000 candidates independently audited,True
+Matching total observation counts,True

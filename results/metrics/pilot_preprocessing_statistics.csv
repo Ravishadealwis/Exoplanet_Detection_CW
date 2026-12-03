@@ -14,5 +14,5 @@ Mean retention per light curve,81.63596041893602
 Minimum retention percentage,36.90858980248048
 Maximum retention percentage,92.64705882352942
 Mean variability reduction percentage,26.414239870346936
-Total processing runtime (seconds),7.308890100000099
-Mean processing runtime per successful FITS file,0.14713280612245305
+Total processing runtime (seconds),5.607068600000275
+Mean processing runtime per successful FITS file,0.11295724285713621

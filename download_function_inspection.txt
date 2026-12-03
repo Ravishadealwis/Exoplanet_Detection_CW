@@ -1,0 +1,285 @@
+def download_with_retry(search_item, target_id):
+
+    filename = str(
+        search_item.table["productFilename"][0]
+    )
+
+    existing_files = sorted(
+        FULL_RAW_DIR.rglob(filename)
+    )
+
+    # Reuse an existing valid file
+    for existing_file in existing_files:
+
+        try:
+            return validate_fits_file(
+                existing_file,
+                target_id
+            )
+
+        except Exception:
+            continue
+
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+
+        try:
+
+            lightcurve = search_item.download(
+                download_dir=str(FULL_RAW_DIR),
+                quality_bitmask="none"
+            )
+
+            if lightcurve is None:
+                raise RuntimeError(
+                    "Download returned no light curve."
+                )
+
+            downloaded_files = sorted(
+                FULL_RAW_DIR.rglob(filename)
+            )
+
+            if not downloaded_files:
+                raise FileNotFoundError(filename)
+
+            result = validate_fits_file(
+                downloaded_files[0],
+                target_id
+            )
+
+            return result
+
+        except Exception as error:
+
+            last_error = error
+
+            if attempt < MAX_RETRIES:
+                time.sleep(
+                    RETRY_DELAY_SECONDS * attempt
+                )
+
+    raise RuntimeError(
+        f"Download failed for {filename}: "
+        f"{last_error}"
+    )
+
+def get_ordered_quarters(search_result, target_id):
+
+    records = []
+
+    expected_prefix = (
+        f"kplr{int(target_id):09d}-"
+    )
+
+    for index, row in enumerate(search_result.table):
+
+        filename = str(row["productFilename"])
+        description = str(row["description"])
+
+        if not filename.startswith(expected_prefix):
+            continue
+
+        if not filename.endswith("_llc.fits"):
+            continue
+
+        match = re.search(
+            r"\bQ(\d+)\b",
+            description
+        )
+
+        if match is None:
+            continue
+
+        quarter = int(match.group(1))
+
+        records.append({
+            "search_index": index,
+            "quarter": quarter,
+            "filename": filename
+        })
+
+    ordered = pd.DataFrame(
+        records,
+        columns=[
+            "search_index",
+            "quarter",
+            "filename"
+        ]
+    )
+
+    ordered = (
+        ordered
+        .sort_values(["quarter", "filename"])
+        .drop_duplicates(subset="quarter")
+        .reset_index(drop=True)
+    )
+
+    return ordered
+
+def collect_candidate(candidate):
+
+    start_time = time.perf_counter()
+
+    target_id = str(candidate["target_id"])
+    candidate_id = str(candidate["candidate_id"])
+
+    file_records = []
+    valid_time_arrays = []
+    errors = []
+
+    result = {
+        "target_id": target_id,
+        "candidate_id": candidate_id,
+        "label": int(candidate["label"]),
+        "koi_disposition":
+            candidate["koi_disposition"],
+        "period_group":
+            candidate["period_group"],
+        "orbital_period_days":
+            float(candidate["koi_period"]),
+        "selection_type":
+            candidate["selection_type"],
+        "available_quarters": 0,
+        "downloaded_quarters": 0,
+        "valid_observations": 0,
+        "in_transit_points": 0,
+        "covered_transit_events": 0,
+        "coverage_passed": False,
+        "status": "pending"
+    }
+
+    try:
+
+        candidate_search = lk.search_lightcurve(
+            f"KIC {target_id}",
+            mission="Kepler",
+            author="Kepler",
+            exptime="long"
+        )
+
+        ordered_quarters = get_ordered_quarters(
+            candidate_search,
+            target_id
+        )
+
+        result["available_quarters"] = len(
+            ordered_quarters
+        )
+
+        if ordered_quarters.empty:
+
+            result["status"] = "no_light_curves"
+
+        else:
+
+            initial_required = min(
+                INITIAL_QUARTERS,
+                len(ordered_quarters)
+            )
+
+            for _, quarter_row in (
+                ordered_quarters
+                .head(MAX_QUARTERS)
+                .iterrows()
+            ):
+
+                search_index = int(
+                    quarter_row["search_index"]
+                )
+
+                try:
+
+                    verified_file = download_with_retry(
+                        candidate_search[search_index],
+                        target_id
+                    )
+
+                    if verified_file["quarter"] != int(
+                        quarter_row["quarter"]
+                    ):
+                        raise ValueError(
+                            "Quarter identity mismatch."
+                        )
+
+                    valid_time_arrays.append(
+                        verified_file["valid_times"]
+                    )
+
+                    file_record = {
+                        key: value
+                        for key, value
+                        in verified_file.items()
+                        if key != "valid_times"
+                    }
+
+                    file_record["candidate_id"] = (
+                        candidate_id
+                    )
+
+                    file_records.append(file_record)
+
+                    combined_times = np.unique(
+                        np.concatenate(
+                            valid_time_arrays
+                        )
+                    )
+
+                    coverage = assess_transit_coverage(
+                        combined_times,
+                        candidate["koi_period"],
+                        candidate["koi_time0bk"],
+                        candidate["koi_duration"]
+                    )
+
+                    result.update(coverage)
+
+                    result["downloaded_quarters"] = (
+                        len(file_records)
+                    )
+
+                    if (
+                        len(file_records)
+                        >= initial_required
+                        and coverage["coverage_passed"]
+                    ):
+                        break
+
+                except Exception as error:
+
+                    errors.append(
+                        f"Quarter "
+                        f"{quarter_row['quarter']}: "
+                        f"{error}"
+                    )
+
+            if result["coverage_passed"]:
+                result["status"] = "success"
+
+            elif len(file_records) == 0:
+                result["status"] = "download_failed"
+
+            else:
+                result["status"] = (
+                    "insufficient_coverage"
+                )
+
+    except Exception as error:
+
+        result["status"] = "collection_error"
+        errors.append(str(error))
+
+    result["error_count"] = len(errors)
+
+    result["error_messages"] = " | ".join(errors)
+
+    result["runtime_seconds"] = (
+        time.perf_counter() - start_time
+    )
+
+    result["total_size_mb"] = sum(
+        record["size_mb"]
+        for record in file_records
+    )
+
+    return result, file_records

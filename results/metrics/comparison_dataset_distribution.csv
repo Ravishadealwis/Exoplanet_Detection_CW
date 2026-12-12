@@ -1,0 +1,4 @@
+split,0,1
+test,75,75
+train,350,350
+validation,75,75

@@ -1,0 +1,12 @@
+parameter,BLS,Transformer
+Flux column,PDCSAP_FLUX,PDCSAP_FLUX
+Quality filtering,SAP_QUALITY == 0,SAP_QUALITY == 0
+Normalisation,Median,Median
+Detrending method,Standard Savitzky-Golay,Transit-masked Savitzky-Golay
+Window length,301,301
+Polynomial order,2,2
+Break tolerance,5,5
+Transit mask width factor,Not applicable,1.5
+Positive outlier threshold,5 robust standard deviations,5 robust standard deviations
+Catalogue ephemerides,Not used during detection,Used for masking and phase folding
+Selection status,Retained,Provisional - development validation required

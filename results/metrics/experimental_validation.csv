@@ -1,0 +1,30 @@
+check,passed,critical,detail
+splits schema,True,True,rows=1000; missing=[]
+config schema,True,True,rows=11; missing=[]
+pilot schema,True,True,rows=10; missing=[]
+bls schema,True,True,rows=23; missing=[]
+bls_summary schema,True,True,rows=2; missing=[]
+bls_recovery schema,True,True,rows=2; missing=[]
+metrics schema,True,True,rows=5; missing=[]
+predictions schema,True,True,rows=150; missing=[]
+history schema,True,True,rows=40; missing=[]
+Expected split and class counts,True,True,
+Unique candidate IDs,True,True,
+Host stars do not cross splits,True,True,
+Unique host stars,True,False,
+Test prediction IDs match split,True,True,
+Prediction labels and probabilities valid,True,True,
+Actual labels match test labels,True,True,
+standard_path local availability,False,False,0/1000
+masked_path local availability,False,False,0/1000
+Pilot preprocessing checks,True,True,
+BLS recovery flags valid,True,True,
+BLS candidate IDs unique,True,True,
+BLS successful executions have valid periods,True,True,
+BLS period error agrees with saved values,True,True,
+BLS recovery agrees with threshold,True,True,
+BLS runtime valid,True,True,
+BLS group summary matches,True,True,
+BLS class recovery summary matches,True,True,
+Transformer metrics match saved predictions,True,True,
+Training history valid,True,True,

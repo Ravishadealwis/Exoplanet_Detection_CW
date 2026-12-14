@@ -1,0 +1,3 @@
+disposition,candidates,successful_executions,recovered_periods,total_runtime_seconds,recovery_rate_percent
+CONFIRMED,50,50,25,8584.984675500004,50.0
+FALSE POSITIVE,50,50,28,16187.918973799991,56.00000000000001

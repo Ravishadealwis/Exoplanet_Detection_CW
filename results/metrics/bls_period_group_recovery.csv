@@ -1,0 +1,5 @@
+period_group,candidates,recovered,recovery_rate_percent
+10–30 days,8,6,75.0
+1–5 days,7,5,71.42857142857143
+5–10 days,6,5,83.33333333333334
+Below 1 day,2,1,50.0

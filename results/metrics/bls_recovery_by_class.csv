@@ -1,0 +1,3 @@
+disposition,total_candidates,successful_recoveries,unsuccessful_recoveries,recovery_rate_percent
+CONFIRMED,12,9,3,75.0
+FALSE POSITIVE,11,8,3,72.72727272727273

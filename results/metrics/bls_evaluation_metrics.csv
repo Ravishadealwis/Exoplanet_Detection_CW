@@ -1,0 +1,16 @@
+Metric,Value
+Total candidates,23.0
+Successful recoveries,17.0
+Unsuccessful recoveries,6.0
+Orbital period recovery rate (%),73.91304347826086
+Mean period error (%) - successful only,0.006150581239338101
+Median period error (%) - successful only,0.0028719094160073
+Mean transit depth error (%) - successful only,18.752229192868587
+Median transit depth error (%) - successful only,14.488751027501634
+Mean transit duration error (%) - successful only,20.453276750439546
+Median transit duration error (%) - successful only,16.262841635975956
+Mean runtime (seconds),265.9581152565212
+Median runtime (seconds),179.02717570000095
+Minimum runtime (seconds),21.80442509999557
+Maximum runtime (seconds),1593.3714925000022
+Total runtime (seconds),6117.036650899987

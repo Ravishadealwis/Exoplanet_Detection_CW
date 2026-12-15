@@ -1,0 +1,8 @@
+Aspect,BLS implementation,Transformer implementation
+Main purpose,Find repeating transit periods,Classify prepared candidates
+Input,Detrended Kepler light curves,"Local/global views, flux mask and candidate parameters"
+Catalogue information,"Reference periods used for evaluation, not for the period search",Catalogue-assisted candidate preparation and labels
+Learning,No supervised model training,Supervised Transformer training
+Output,"Detected period, depth and duration",Predicted class and planet probability
+Evaluation,Period error and recovery rate,"Accuracy, precision, recall, F1-score and ROC-AUC"
+Main limitation,Periodic false positives and harmonic peaks can be recovered,Depends on labelled candidates and prepared inputs

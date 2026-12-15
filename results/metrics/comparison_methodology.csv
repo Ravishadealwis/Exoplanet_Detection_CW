@@ -1,8 +1,8 @@
 Aspect,BLS,Transformer
-Objective,Period recovery,Candidate classification
-Input,Standard detrended light curve,Local 32 x 2; global 200 x 2; 3 parameters
-Catalogue timing,Not used in search,Masking and phase folding
-Training,None,Supervised learning
-Output,"Period, depth, duration",Class and planet probability
-Evaluation,Period error / recovery,"Accuracy, F1, ROC-AUC, etc."
-Limitation,Periodic false positives,Depends on candidate ephemerides and labels
+Main purpose,Find repeating transit periods,Classify candidates
+Input,Standard detrended light curve,Local and global light-curve views plus parameters
+Catalogue timing,Not used in the BLS period search,Used for masking and phase folding
+Training,No model training,Supervised model training
+Output,"Period, depth and duration",Predicted class and planet probability
+Evaluation,Period error and recovery rate,"Accuracy, precision, recall, F1 and ROC-AUC"
+Main limitation,Can recover periodic false-positive signals,Depends on candidate labels and catalogue information

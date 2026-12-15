@@ -1,0 +1,18 @@
+year,author_or_group,method_or_mission,research_direction
+1982,Scargle,Periodic signal analysis,Foundation
+2001,Breiman,Random Forest,Machine learning foundation
+2002,Kovács et al.,BLS,Periodic transit search
+2010,Borucki et al.,Kepler mission,Observational data
+2014,Ricker et al.,TESS mission,Observational data
+2015,McCauliff et al.,Random Forest candidate vetting,Feature-based vetting
+2017,Vaswani et al.,Self-attention / Transformer,Sequence learning foundation
+2018,Shallue & Vanderburg,AstroNet CNN,Learned transit features
+2019,Hippke & Heller,TLS,Transit-template search
+2021,Olmschenk et al.,CNN full-light-curve detection,Full-light-curve learning
+2022,Valizadegan et al.,ExoMiner,Candidate validation
+2023,Salinas et al.,Transformer,Contextual light-curve learning
+2025,Salinas et al.,Transformer single-transit detection,No known period required
+2025,Valizadegan et al.,ExoMiner+,Recent candidate vetting
+2026,Martinho et al.,ExoMiner++ 2.0,Full-frame TESS vetting
+2026,Islam,ExoNet,Multimodal attention
+2026,Priyanshu,EXOVEIL,Self-supervised learning

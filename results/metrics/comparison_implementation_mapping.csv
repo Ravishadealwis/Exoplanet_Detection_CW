@@ -1,0 +1,10 @@
+research_stage,method_or_resource,implemented_in_project,project_role
+Statistical periodic search,BLS,Yes,Period recovery on 23- and 100-candidate stages
+Transit-template search,TLS,No,Discussed as a more realistic periodic transit-template approach
+Feature-based candidate vetting,Random Forest,No,Discussed as an automated candidate-vetting approach
+Phase-folded deep learning,CNN / AstroNet,No,Discussed as a learned local/global transit-pattern approach
+Full-light-curve deep learning,CNN,No,Discussed as a step towards detection from complete light curves
+Diagnostic candidate validation,ExoMiner,No,Discussed as a candidate-validation stage
+Attention-based sequence learning,Transformer,Yes,"Classification of prepared, labelled candidates"
+Observational data,Kepler / MAST,Yes,Source of the practical light-curve data
+Observational context,TESS,No,Included in the literature and future research context

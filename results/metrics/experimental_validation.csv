@@ -1,30 +1,48 @@
-check,passed,critical,detail
-splits schema,True,True,rows=1000; missing=[]
-config schema,True,True,rows=11; missing=[]
-pilot schema,True,True,rows=10; missing=[]
-bls schema,True,True,rows=23; missing=[]
-bls_summary schema,True,True,rows=2; missing=[]
-bls_recovery schema,True,True,rows=2; missing=[]
-metrics schema,True,True,rows=5; missing=[]
-predictions schema,True,True,rows=150; missing=[]
-history schema,True,True,rows=40; missing=[]
-Expected split and class counts,True,True,
-Unique candidate IDs,True,True,
-Host stars do not cross splits,True,True,
-Unique host stars,True,False,
-Test prediction IDs match split,True,True,
-Prediction labels and probabilities valid,True,True,
-Actual labels match test labels,True,True,
-standard_path local availability,False,False,0/1000
-masked_path local availability,False,False,0/1000
-Pilot preprocessing checks,True,True,
-BLS recovery flags valid,True,True,
-BLS candidate IDs unique,True,True,
-BLS successful executions have valid periods,True,True,
-BLS period error agrees with saved values,True,True,
-BLS recovery agrees with threshold,True,True,
-BLS runtime valid,True,True,
-BLS group summary matches,True,True,
-BLS class recovery summary matches,True,True,
+check,passed,critical,details
+dataset_splits file and columns,True,True,Rows: 1000; missing columns: []
+preprocessing_config file and columns,True,True,Rows: 11; missing columns: []
+pilot_validation file and columns,True,True,Rows: 10; missing columns: []
+transformer_metrics file and columns,True,True,Rows: 5; missing columns: []
+transformer_predictions file and columns,True,True,Rows: 150; missing columns: []
+transformer_history file and columns,True,True,Rows: 40; missing columns: []
+bls_23_original file and columns,True,False,Rows: 23; missing columns: []
+bls_103_handover file and columns,True,False,Rows: 103; missing columns: []
+bls_100_evaluation file and columns,True,False,Rows: 100; missing columns: []
+bls_100_summary file and columns,True,False,Rows: 2; missing columns: []
+bls_legacy_integrated file and columns,True,False,Rows: 23; missing columns: []
+bls_group_summary file and columns,True,False,Rows: 2; missing columns: []
+bls_class_summary file and columns,True,False,Rows: 2; missing columns: []
+Transformer split and class counts,True,True,Found 1000 rows across the saved splits.
+Transformer candidate IDs are unique,True,True,
+Host stars do not cross data splits,True,True,
+One row per host star,True,False,A host star can have more than one candidate; this is not a required condition.
+Transformer prediction IDs match test candidates,True,True,
+Transformer labels and probabilities are valid,True,True,
+Transformer actual labels match test labels,True,True,
+standard_path files available locally,False,False,0 of 1000 files found.
+masked_path files available locally,False,False,0 of 1000 files found.
+Pilot preprocessing validation passed,True,True,
+Initial 23-candidate experiment: candidate IDs are unique,True,True,Rows: 23
+Initial 23-candidate experiment: recovery flags are valid,True,True,
+Initial 23-candidate experiment: all executions succeeded,True,True,Successful: 23 of 23
+Initial 23-candidate experiment: period values are valid,True,True,
+Initial 23-candidate experiment: saved period errors match recalculated errors,True,True,
+Initial 23-candidate experiment: saved recovery flags match the stated threshold,True,True,"Recovery was recalculated from the reference period, detected period and threshold."
+Initial 23-candidate experiment: runtime values are valid,True,True,
+Expanded 100-candidate experiment: candidate IDs are unique,True,True,Rows: 100
+Expanded 100-candidate experiment: recovery flags are valid,True,True,
+Expanded 100-candidate experiment: all executions succeeded,True,True,Successful: 100 of 100
+Expanded 100-candidate experiment: period values are valid,True,True,
+Expanded 100-candidate experiment: saved period errors match recalculated errors,True,True,
+Expanded 100-candidate experiment: saved recovery flags match the stated threshold,True,True,"Recovery was recalculated from the reference period, detected period and threshold."
+Expanded 100-candidate experiment: runtime values are valid,True,True,
+Initial BLS experiment contains 23 candidates,True,True,Rows: 23
+Expanded BLS experiment contains 100 candidates,True,True,Rows: 100
+Expanded BLS sample contains 20 existing and 80 new candidates,True,True,"{'NEW_80': 80, 'EXISTING_20': 20}"
+The 20 reused candidate IDs match the earlier experiment,True,True,Shared IDs: 20; marked EXISTING_20: 20
+Reused candidate values have been audited,True,False,0 field-level differences found. Differences are reported for review and are not silently treated as identical.
+103-row handover contains 103 unique candidate records,True,True,Rows: 103
+103-row handover matches the union of both BLS stages,True,True,Expected union: 103 IDs; handover: 103 unique IDs.
+Saved 100-candidate summary matches candidate-level results,True,False,The candidate-level evaluation remains the main calculation source.
 Transformer metrics match saved predictions,True,True,
-Training history valid,True,True,
+Transformer training history is valid,True,True,

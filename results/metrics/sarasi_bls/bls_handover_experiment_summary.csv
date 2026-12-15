@@ -1,0 +1,3 @@
+experiment_group,candidates,successful_executions,recovered_periods,recovery_rate_percent
+Initial_Validation_3,3,3,3,100.0
+Main_Evaluation_100,100,100,53,53.0

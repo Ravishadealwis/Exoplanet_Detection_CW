@@ -1,0 +1,5 @@
+candidate_id,catalogue_period_days,baseline_detected_period_days,baseline_period_error_percent,baseline_recovered,reference_match_in_top_10,reference_match_peak_rank,reference_match_power_ratio
+K04002.01,0.524175803,24.620048682405272,4596.906751799314,False,False,,
+K06435.01,15.288709179,7.644739737024052,49.997480836874175,False,True,2.0,0.9518279521056093
+K01780.01,6.487525901,6.622792422017873,2.085024754922716,False,True,2.0,0.7408485552737694
+K00570.01,12.39894005,12.39899902226082,0.0004756234047636,True,True,1.0,1.0

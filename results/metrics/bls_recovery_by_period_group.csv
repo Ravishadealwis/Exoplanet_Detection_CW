@@ -1,7 +1,7 @@
 period_group,Total_Candidates,Successful_Recoveries,Failed_Recoveries,Recovery_Rate_Percent
-Below 1 day,2,1,1,50.0
-1–5 days,7,5,2,71.43
-5–10 days,6,5,1,83.33
-10–30 days,8,6,2,75.0
+Below 1 day,8,2,6,25.0
+1–5 days,31,20,11,64.52
+5–10 days,32,14,18,43.75
+10–30 days,29,17,12,58.62
 30–100 days,0,0,0,
 100–300 days,0,0,0,

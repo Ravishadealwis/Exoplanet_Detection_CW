@@ -1,14 +1,14 @@
 Metric,Value
-Total Candidates,23.0
-Successful Recoveries,17.0
-Unsuccessful Recoveries,6.0
-Period Recovery Rate (%),73.913
-Mean Period Error (%),0.0062
-Median Period Error (%),0.0029
-Mean Depth Error (%),18.7522
-Median Depth Error (%),14.4888
-Mean Duration Error (%),20.4533
-Median Duration Error (%),16.2628
-Mean Runtime (seconds),265.9581
-Median Runtime (seconds),179.0272
-Total Runtime (seconds),6117.0367
+Total Candidates,100.0
+Successful Recoveries,53.0
+Unsuccessful Recoveries,47.0
+Period Recovery Rate (%),53.0
+Mean Period Error (%),0.0151
+Median Period Error (%),0.0022
+Mean Depth Error (%),20.8096
+Median Depth Error (%),19.5854
+Mean Duration Error (%),23.8437
+Median Duration Error (%),19.6013
+Mean Runtime (seconds),247.729
+Median Runtime (seconds),176.7224
+Total Runtime (seconds),24772.9036

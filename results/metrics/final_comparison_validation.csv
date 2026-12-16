@@ -1,0 +1,14 @@
+validation_check,passed
+Dataset contains 1000 candidates,True
+BLS initial validation contains 3 candidates,True
+BLS initial validation recovered all 3 periods,True
+BLS main evaluation contains 100 candidates,True
+BLS main evaluation recovered 53 periods,True
+BLS main recovery rate is 53%,True
+Transformer test set contains 150 candidates,True
+Transformer correctly classified 122 candidates,True
+Transformer confusion matrix verified,True
+Transformer accuracy verified,True
+Transformer F1-score verified,True
+Transformer ROC-AUC verified,True
+All previous critical validation checks passed,True

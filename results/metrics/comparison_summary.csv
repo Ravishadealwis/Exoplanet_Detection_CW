@@ -1,19 +1,16 @@
 method,scope,metric,value,unit
-BLS,Additional_20,candidates,20.0,count
-BLS,Additional_20,successful_executions,20.0,count
-BLS,Additional_20,recovered_periods,14.0,count
-BLS,Additional_20,mean_runtime_seconds,279.6289570399993,seconds
-BLS,Additional_20,total_runtime_seconds,5592.579140799986,seconds
-BLS,Additional_20,recovery_rate_percent,70.0,percent
-BLS,Initial_3,candidates,3.0,count
-BLS,Initial_3,successful_executions,3.0,count
-BLS,Initial_3,recovered_periods,3.0,count
-BLS,Initial_3,mean_runtime_seconds,174.81917003333365,seconds
-BLS,Initial_3,total_runtime_seconds,524.457510100001,seconds
-BLS,Initial_3,recovery_rate_percent,100.0,percent
-BLS,Combined descriptive sample,Period recovery rate,73.91304347826086,percent
-BLS,Combined descriptive sample,Mean runtime,265.9581152565212,seconds
-BLS,Combined descriptive sample,Total runtime,6117.036650899987,seconds
+BLS,Initial_Validation_3,candidates,3.0,count
+BLS,Initial_Validation_3,successful_executions,3.0,count
+BLS,Initial_Validation_3,recovered_periods,3.0,count
+BLS,Initial_Validation_3,mean_runtime_seconds,174.81917003333365,seconds
+BLS,Initial_Validation_3,total_runtime_seconds,524.457510100001,seconds
+BLS,Initial_Validation_3,recovery_rate_percent,100.0,percent
+BLS,Main_Evaluation_100,candidates,100.0,count
+BLS,Main_Evaluation_100,successful_executions,100.0,count
+BLS,Main_Evaluation_100,recovered_periods,53.0,count
+BLS,Main_Evaluation_100,mean_runtime_seconds,247.72903649299994,seconds
+BLS,Main_Evaluation_100,total_runtime_seconds,24772.903649299995,seconds
+BLS,Main_Evaluation_100,recovery_rate_percent,53.0,percent
 Transformer,Test set,Accuracy,0.8133333333333334,fraction
 Transformer,Test set,Precision,0.7640449438202247,fraction
 Transformer,Test set,Recall,0.9066666666666666,fraction
@@ -25,4 +22,4 @@ Transformer,Test set,FN,7.0,count
 Transformer,Test set,TP,68.0,count
 Transformer,Validation,Best epoch,39.0,epoch
 Transformer,Validation,Minimum loss,0.4428387757142384,loss
-Transformer,Original experiment,Training runtime,,not recorded
+Transformer,Original experiment,Training runtime,7.56,minutes

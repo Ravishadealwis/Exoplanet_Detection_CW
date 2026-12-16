@@ -1,0 +1,8 @@
+                precision    recall  f1-score   support
+
+False Positive     0.8852    0.7200    0.7941        75
+        Planet     0.7640    0.9067    0.8293        75
+
+      accuracy                         0.8133       150
+     macro avg     0.8246    0.8133    0.8117       150
+  weighted avg     0.8246    0.8133    0.8117       150

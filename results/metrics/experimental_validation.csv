@@ -2,12 +2,16 @@ check,passed,critical,detail
 splits schema,True,True,rows=1000; missing=[]
 config schema,True,True,rows=11; missing=[]
 pilot schema,True,True,rows=10; missing=[]
-bls schema,True,True,rows=23; missing=[]
+bls schema,True,True,rows=103; missing=[]
 bls_summary schema,True,True,rows=2; missing=[]
-bls_recovery schema,True,True,rows=2; missing=[]
 metrics schema,True,True,rows=5; missing=[]
 predictions schema,True,True,rows=150; missing=[]
 history schema,True,True,rows=40; missing=[]
+Dataset contains 1000 candidates,True,True,
+BLS handover contains 103 candidates,True,True,
+Transformer contains 150 test predictions,True,True,
+BLS initial validation contains 3 candidates,True,True,
+BLS main evaluation contains 100 candidates,True,True,
 Expected split and class counts,True,True,
 Unique candidate IDs,True,True,
 Host stars do not cross splits,True,True,
@@ -15,16 +19,28 @@ Unique host stars,True,False,
 Test prediction IDs match split,True,True,
 Prediction labels and probabilities valid,True,True,
 Actual labels match test labels,True,True,
-standard_path local availability,False,False,0/1000
-masked_path local availability,False,False,0/1000
+standard_path local availability,True,False,1000/1000
+masked_path local availability,True,False,1000/1000
 Pilot preprocessing checks,True,True,
 BLS recovery flags valid,True,True,
 BLS candidate IDs unique,True,True,
-BLS successful executions have valid periods,True,True,
-BLS period error agrees with saved values,True,True,
+BLS handover contains 103 candidates,True,True,
+All BLS executions successful,True,True,
+BLS periods valid,True,True,
+BLS period errors match saved results,True,True,
 BLS recovery agrees with threshold,True,True,
 BLS runtime valid,True,True,
 BLS group summary matches,True,True,
-BLS class recovery summary matches,True,True,
+Initial validation size,True,True,
+Main evaluation size,True,True,
+Initial validation recoveries,True,True,
+Main evaluation recoveries,True,True,
+Experiment groups are independent,True,True,
+Class recovery accounts for all main candidates,True,True,
 Transformer metrics match saved predictions,True,True,
 Training history valid,True,True,
+Final BLS main evaluation contains 100 candidates,True,True,
+Final BLS recovery rate is 53%,True,True,
+Transformer evaluation contains 150 candidates,True,True,
+Transformer confusion matrix accounts for all candidates,True,True,
+Integrated comparison contains no missing metric values,True,True,

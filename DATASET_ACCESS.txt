@@ -1,0 +1,38 @@
+DATASET ACCESS AND REPRODUCIBILITY
+
+Module: CM4604 – Research Trends
+Group: 02
+Project: Evolution of AI-Based Exoplanet Detection
+
+Due to the storage requirements of the full-scale astronomical dataset, large light-curve files are maintained separately in Google Drive.
+
+Google Drive Dataset:
+https://drive.google.com/drive/folders/18NaUwSXIKwiuvfuz8DoKMgfnpw29RB5T?usp=sharing
+
+GitHub Repository:
+https://github.com/Ravishadealwis/Exoplanet_Detection_CW
+
+Original Data Sources:
+NASA Exoplanet Archive
+https://exoplanetarchive.ipac.caltech.edu/
+
+Mikulski Archive for Space Telescopes (MAST)
+https://mast.stsci.edu/
+
+Final Dataset:
+- 1,000 validated Kepler candidates
+- 500 confirmed exoplanets
+- 500 false-positive candidates
+- 2,000 processed light-curve CSV files
+- 9,255,373 observations per preprocessing version
+- 13/13 final dataset validation checks passed
+
+Dataset Setup:
+1. Download the required dataset from the Google Drive link.
+2. Extract the files into the corresponding Data directories.
+3. Preserve the original folder structure and filenames.
+4. Follow the execution instructions provided in README.md.
+
+The submission includes implementation notebooks, experimental results, evaluation metrics, visualisations and reproducibility documentation.
+
+Full experimental reproduction requires access to the externally stored datasets and the saved model checkpoint.
